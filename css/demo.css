@@ -1,168 +1,119 @@
-/* Review panel of the static demo (tools/demo/demo.js). Not used by the event build. */
+/* Offline station (tools/demo/demo.js): stock setup dialog + operator tools in the gear menu.
+   Not used by the event build. */
 
-.demo-panel,
-.demo-pill {
+/* the offline station has no accounts */
+#logoutBtn {
+  display: none !important;
+}
+
+/* ---------- stock setup dialog ---------- */
+.off-setup {
   position: fixed;
-  left: 16px;
-  bottom: 16px;
-  z-index: 80;
-  font-family: var(--font-body);
-  color: var(--text);
-  background: rgba(10, 8, 30, 0.88); /* no backdrop blur: it would be redrawn every frame over the spinning ring */
-  border: 1px solid rgba(170, 180, 255, 0.22);
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: rgba(3, 2, 12, 0.72);
+  animation: offFade 0.3s ease both;
 }
 
-.demo-panel {
-  width: min(320px, calc(100vw - 32px));
-  padding: 10px 12px;
-  border-radius: 14px;
-  font-size: 12px;
-  line-height: 1.4;
+@keyframes offFade {
+  from { opacity: 0; }
 }
 
-/* only while the ring waits for a spin, and not when minimised */
-body:not(.demo-idle) .demo-panel,
-body.demo-min .demo-panel {
-  opacity: 0;
-  transform: translateY(12px);
-  visibility: hidden;
-  pointer-events: none;
+.off-form {
+  width: min(440px, 100%);
+  gap: 14px;
 }
 
-.demo-pill {
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  cursor: pointer;
+.off-stock {
+  display: grid;
+  gap: 8px;
 }
 
-body:not(.demo-min) .demo-pill,
-body:not(.demo-idle) .demo-pill {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.dp-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.dp-head b {
-  display: block;
-  font-family: var(--font-display);
-  font-stretch: 120%;
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  background: linear-gradient(90deg, var(--neon-a), var(--neon-b), var(--neon-c));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.dp-head span {
-  color: var(--muted);
-}
-
-.dp-min {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  border: 1px solid rgba(170, 180, 255, 0.22);
-  background: rgba(255, 255, 255, 0.06);
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.dp-group {
-  margin-bottom: 8px;
-}
-
-.dp-group p {
-  margin: 0 0 5px;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.dp-seg {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.dp-seg button,
-.dp-kv {
-  padding: 5px 8px;
-  border-radius: 8px;
-  border: 1px solid rgba(170, 180, 255, 0.24);
+.off-row {
+  grid-template-columns: 1fr 120px;
+  align-items: center;
+  padding: 6px 6px 6px 12px;
+  border-radius: 12px;
+  border-left: 3px solid var(--c, #fff);
   background: rgba(255, 255, 255, 0.05);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.dp-seg button:hover:not(:disabled),
-.dp-kv:hover,
-.dp-min:hover,
-.demo-pill:hover {
+.off-row > span {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.off-row input {
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  padding: 8px 12px;
+}
+
+.off-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.off-note b {
+  color: var(--text);
+}
+
+.off-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.off-btns .btn-neon {
+  min-width: 160px;
+}
+
+.off-cancel {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, 0.06);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.off-cancel:hover {
   background: rgba(255, 255, 255, 0.12);
 }
 
-.dp-seg button.on {
-  border-color: transparent;
-  background: linear-gradient(100deg, #5b4bff, #b04cc0);
-  color: #fff;
+/* ---------- operator tools in the gear menu ---------- */
+.off-tools {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 
-.dp-seg[data-group='out'] button.on {
-  background: rgba(255, 70, 100, 0.92);
-}
-
-.dp-seg button:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-.dp-kv {
-  width: 100%;
-  padding: 7px 10px;
-  margin-bottom: 7px;
-}
-
-.dp-tip {
+.off-tools-title {
   margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--neon-a);
+}
+
+.off-tools-stats {
+  margin: 0;
+  font-size: 13px;
   color: var(--muted);
-  font-size: 10.5px;
 }
 
-.dp-tip kbd {
-  padding: 0 4px;
-  border-radius: 4px;
-  border: 1px solid rgba(170, 180, 255, 0.3);
-  font: inherit;
-  font-size: 10.5px;
-}
-
-.dp-seg button:focus-visible,
-.dp-kv:focus-visible,
-.dp-min:focus-visible,
-.demo-pill:focus-visible {
-  outline: 2px solid var(--neon-a);
-  outline-offset: 2px;
-}
-
-/* the demo has no accounts */
-#logoutBtn {
-  display: none !important;
+/* the menu gets taller with the tools – keep it scrollable on small screens */
+.menu-panel {
+  max-height: calc(100vh - 68px);
+  overflow-y: auto;
 }

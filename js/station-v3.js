@@ -125,7 +125,7 @@
           <div class="cf-shine"></div>
           <div class="cf-shade"></div>
         </div>
-        <div class="face back"><img src="assets/playleague.png" alt="" draggable="false"></div>
+        <div class="face back"><img src="assets/pl-logo.webp" alt="" draggable="false"></div>
       </div>`;
   }).join('');
   const cards = [...ring.children];
@@ -177,7 +177,7 @@
 
   // decode everything up front so no animation ever waits on an image
   const assetsReady = (async () => {
-    const all = ['assets/kv-v3.jpg', 'assets/playleague.png'];
+    const all = ['assets/kv-v3.jpg', 'assets/pl-logo.webp'];
     for (const id of RING) for (const it of items(id)) all.push(it.src);
     for (const id of RING) all.push(asset(id, 'logo.png'), asset(id, 'art.jpg'));
     await preload([...new Set(all)]);
@@ -344,7 +344,7 @@
                 <div class="lf-sub">Quà tặng độc quyền</div>
                 <div class="lf-shine"></div>
               </div>
-              <div class="loot-face loot-back"><img src="assets/playleague.png" alt="" draggable="false"></div>
+              <div class="loot-face loot-back"><img src="assets/pl-logo.webp" alt="" draggable="false"></div>
             </div>
             <div class="loot-flash"></div>
           </div>
